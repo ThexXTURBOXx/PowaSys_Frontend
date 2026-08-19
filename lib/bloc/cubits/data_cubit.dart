@@ -82,9 +82,8 @@ class DataCubit extends Cubit<DataState> {
           maxVal = value > maxVal ? value : maxVal;
           data[powaId]!.add(
             FlSpot(
-              DateTime.parse(
-                entry['time'].toString(),
-              ).millisecondsSinceEpoch.toDouble(),
+              DateTime.parse(entry['time'].toString()).millisecondsSinceEpoch
+                  .toDouble(),
               value,
             ),
           );

@@ -19,9 +19,11 @@ class ExportCubit extends Cubit<ExportState> {
     try {
       emit(state.copyWith(state: ExportGenState.exporting));
 
-      final parsed =
-          await _dataRepo.getInterval(start: start, end: end, minDiv: minDiv)
-              as List;
+      final parsed = await _dataRepo.getInterval(
+        start: start,
+        end: end,
+        minDiv: minDiv,
+      ) as List;
 
       final data =
           parsed
