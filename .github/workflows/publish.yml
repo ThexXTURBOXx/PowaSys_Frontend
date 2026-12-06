@@ -9,16 +9,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
       - run: flutter --version
-      - run: flutter pub global activate --source git https://github.com/ThexXTURBOXx/intl_utils.git --overwrite
       - run: flutter pub get
-      - run: flutter pub global run intl_utils:generate
+      - run: flutter gen-l10n
       - run: echo -e "APIBaseURL = http://localhost/powasys\nAPIEndpointPowas = /powas\nAPIEndpoint24h = /24h\nAPIEndpointInterval = /interval" > .env
-      - run: flutter build web
+      - run: flutter build web --wasm --source-maps --no-deprecated-js-interop --enable-wasm-deferred-loading
       - run: cd build/web && zip -r release.zip * && mv release.zip ../..
       - uses: ncipollo/release-action@v1
         with:

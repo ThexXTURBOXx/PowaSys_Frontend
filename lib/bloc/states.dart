@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:powasys_frontend/data/trend.dart';
 import 'package:tuple/tuple.dart';
 import 'package:web/web.dart';

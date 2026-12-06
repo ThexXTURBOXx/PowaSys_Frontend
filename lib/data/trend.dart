@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:powasys_frontend/constants.dart';
 import 'package:powasys_frontend/generated/l10n.dart';

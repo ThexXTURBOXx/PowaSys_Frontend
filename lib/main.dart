@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:intl/intl_browser.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -59,13 +58,10 @@ class _PowaSysFrontendWidgetState extends State<PowaSysFrontendWidget> {
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: themeSettings.currentTheme,
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: S.delegate.supportedLocales,
+        localizationsDelegates:
+            const <LocalizationsDelegate<dynamic>>[S.delegate] +
+            GlobalMaterialLocalizations.delegates,
+        supportedLocales: S.supportedLocales,
         initialRoute: routeHome,
         routes: {routeHome: (context) => Home(packageInfo)},
       ),

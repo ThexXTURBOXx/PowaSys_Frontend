@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // From https://stackoverflow.com/a/50081214/5894824
 extension HexColor on Color {
