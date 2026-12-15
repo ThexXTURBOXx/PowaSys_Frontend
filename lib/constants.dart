@@ -13,6 +13,8 @@ String get apiEndpoint24h => dotenv.env['APIEndpoint24h']!;
 
 String get apiEndpointInterval => dotenv.env['APIEndpointInterval']!;
 
+String get apiBearerToken => dotenv.env['APIBearerToken']!;
+
 late PackageInfo packageInfo;
 
 final decimalFormatOne = NumberFormat('##0.0');

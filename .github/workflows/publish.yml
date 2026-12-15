@@ -16,7 +16,7 @@ jobs:
       - run: flutter --version
       - run: flutter pub get
       - run: flutter gen-l10n
-      - run: echo -e "APIBaseURL = http://localhost/powasys\nAPIEndpointPowas = /powas\nAPIEndpoint24h = /24h\nAPIEndpointInterval = /interval" > .env
+      - run: echo -e "APIBaseURL = http://localhost/powasys\nAPIEndpointPowas = /powas\nAPIEndpoint24h = /24h\nAPIEndpointInterval = /interval\nAPIBearerToken = " > .env
       - run: flutter build web --wasm --source-maps --no-deprecated-js-interop --enable-wasm-deferred-loading
       - run: cd build/web && zip -r release.zip * && mv release.zip ../..
       - uses: ncipollo/release-action@v1

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:powasys_frontend/bloc/cubits/data_cubit.dart';
 import 'package:powasys_frontend/bloc/states.dart';
@@ -58,7 +58,11 @@ class _HomeState extends State<Home> {
             context: context,
             builder: (context) => AlertDialog(
               title: Text(S.of(context).exception),
-              content: Text(state.ex.toString()),
+              content: Text(
+                state.ex is Exception
+                    ? state.ex.toString().replaceFirst('Exception: ', '')
+                    : state.ex.toString(),
+              ),
             ),
           );
         }
