@@ -19,11 +19,28 @@ class ExportCubit extends Cubit<ExportState> {
     try {
       emit(state.copyWith(state: ExportGenState.exporting));
 
-      final parsed = await _dataRepo.getInterval(
+      final response = await _dataRepo.getInterval(
         start: start,
         end: end,
         minDiv: minDiv,
-      ) as List;
+      );
+
+      final List parsed;
+      if (response is List) {
+        parsed = response;
+      } else if (response is Map) {
+        final dataVal =
+            response['data'] ??
+            response['interval'] ??
+            response.values.firstWhere((v) => v is List, orElse: () => null);
+        if (dataVal is List) {
+          parsed = dataVal;
+        } else {
+          throw Exception('Invalid interval response format from server');
+        }
+      } else {
+        throw Exception('Invalid interval response format from server');
+      }
 
       final data =
           parsed
@@ -68,7 +85,7 @@ class ExportCubit extends Cubit<ExportState> {
               '${e.item3[Trend.netPower]};'
               '${e.item3[Trend.temperature]}\n').join()}';
 
-      final elem = document.createElement('anchor') as HTMLAnchorElement
+      final elem = document.createElement('a') as HTMLAnchorElement
         ..href =
             'data:application/octet-stream;charset=utf-16le;base64,'
             '${base64Encode(toExport.codeUnits)}';
